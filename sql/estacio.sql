@@ -1,12 +1,9 @@
 -- Script de la base de dades de l'estacio meteorologica
 
 -- ---- CREAR BD ----
-DROP
-DATABASE IF EXISTS estacio;
-CREATE
-DATABASE estacio;
-USE
-estacio;
+DROP DATABASE IF EXISTS estacio;
+CREATE DATABASE estacio;
+USE estacio;
 
 -- ---- TAULA MESURES ----
 CREATE TABLE mesures
@@ -19,7 +16,7 @@ CREATE TABLE mesures
     vent        DECIMAL(4, 1)
 );
 
--- Dates generades per mostreig
+-- DADES GENERADES PER MOSTREIG
 INSERT INTO mesures (data_hora, temperatura, humitat, pressio, vent)
 VALUES (NOW() - INTERVAL 71 HOUR, 6.9, 80.4, 1015.7, 7.4),
        (NOW() - INTERVAL 70 HOUR, 6.0, 79.5, 1015.8, 6.5),
@@ -93,3 +90,8 @@ VALUES (NOW() - INTERVAL 71 HOUR, 6.9, 80.4, 1015.7, 7.4),
        (NOW() - INTERVAL 2 HOUR, 11.3, 71.7, 1008.9, 13.7),
        (NOW() - INTERVAL 1 HOUR, 11.1, 75.1, 1009.0, 11.4),
        (NOW() - INTERVAL 0 HOUR, 9.8, 75.3, 1008.6, 13.3);
+
+
+-- ---- CREAR USUARI PER CONNEXIO ----
+CREATE USER IF NOT EXISTS 'userJU'@'localhost' IDENTIFIED BY 'P@ssw0rd';
+GRANT ALL PRIVILEGES ON estacio.* TO 'userJU'@'localhost';
